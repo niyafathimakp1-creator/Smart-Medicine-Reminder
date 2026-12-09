@@ -1,0 +1,123 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev:client",
+      "detail": "Start the Vite dev server on http://localhost:5173",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev:client"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "(ready in|Local:)"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": false
+      }
+    },
+    {
+      "label": "dev:server",
+      "detail": "Start the API with node --watch on http://localhost:5000",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev:server"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "api",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "API listening on"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": false
+      }
+    },
+    {
+      "label": "dev: start both",
+      "detail": "Run API and Vite together (same as npm run dev)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "build",
+      "detail": "Build the React client for production",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "test",
+      "detail": "Run the backend test suite",
+      "type": "shell",
+      "command": "npm",
+      "args": ["test"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "seed demo data",
+      "detail": "Create the demo account and a week of dose history",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "seed"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "install dependencies",
+      "detail": "Install dependencies for both workspaces",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
